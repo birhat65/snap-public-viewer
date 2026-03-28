@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap Public Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-blur bg-1"></div>
+  <div class="bg-blur bg-2"></div>
+
+  <main class="container">
+    <section class="hero card">
+      <div>
+        <span class="badge">Legal Public Profile Viewer</span>
+        <h1>Snapchat Public Profile Görüntüleyici</h1>
+        <p>
+          Bu uygulama sadece herkese açık Snapchat profilleri için tasarlandı.
+          Özel hesaplara, gizli hikayelere veya izinsiz verilere erişmez.
+        </p>
+      </div>
+      <form id="searchForm" class="search-box">
+        <label for="query">Kullanıcı adı veya profil adı</label>
+        <div class="input-row">
+          <input id="query" name="query" type="text" placeholder="örnek: arbiz-test" required />
+          <button type="submit">Ara</button>
+        </div>
+        <small>Demo modunda örnek veri gösterilir. Canlı mod için .env ayarı gerekir.</small>
+      </form>
+    </section>
+
+    <section id="status" class="status"></section>
+
+    <section id="results" class="results"></section>
+
+    <section id="assets" class="assets"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

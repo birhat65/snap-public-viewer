@@ -1,0 +1,185 @@
+:root {
+  --bg: #0b1020;
+  --card: rgba(17, 24, 39, 0.82);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef2ff;
+  --muted: #b6c2df;
+  --accent: #fffc00;
+  --accent-dark: #1d1d1d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(circle at top, #16203f 0%, #0b1020 50%, #050813 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  padding: 28px;
+}
+
+.hero h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05;
+}
+
+.hero p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+.badge {
+  display: inline-block;
+  background: rgba(255, 252, 0, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(255,252,0,0.25);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+
+.search-box label, .search-box small { color: var(--muted); }
+.input-row {
+  display: flex;
+  gap: 12px;
+}
+input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 16px;
+  outline: none;
+}
+button {
+  border: 0;
+  border-radius: 18px;
+  padding: 16px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-dark);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(255,252,0,.18); }
+
+.status { margin: 18px 0; min-height: 32px; }
+.status .msg {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.results, .assets {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 22px;
+}
+
+.profile-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.profile-meta h2 { margin: 0 0 8px; }
+.profile-meta p { color: var(--muted); margin: 6px 0; }
+.metric-box {
+  text-align: right;
+  min-width: 150px;
+}
+.metric-box .value {
+  font-size: 34px;
+  font-weight: 800;
+}
+.metric-box .label { color: var(--muted); }
+
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.asset-card {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.asset-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.asset-card .body {
+  padding: 14px 16px 18px;
+}
+.asset-card h3 { margin: 0 0 6px; font-size: 18px; }
+.asset-card p { margin: 0; color: var(--muted); }
+.section-title {
+  margin: 26px 0 8px;
+  font-size: 22px;
+}
+.actions { display:flex; gap:12px; margin-top: 14px; flex-wrap: wrap; }
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.bg-blur {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  z-index: 1;
+}
+.bg-1 { top: -80px; left: -80px; background: #6d5efc; }
+.bg-2 { right: -80px; top: 120px; background: #00d0ff; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .profile-card { grid-template-columns: 1fr; text-align: center; }
+  .profile-card img { margin: 0 auto; }
+  .metric-box { text-align: center; }
+  .input-row { flex-direction: column; }
+}

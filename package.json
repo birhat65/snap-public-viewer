@@ -1,0 +1,15 @@
+{
+  "name": "snap-public-viewer",
+  "version": "1.0.0",
+  "description": "Legal Snapchat public profile viewer starter app",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}
